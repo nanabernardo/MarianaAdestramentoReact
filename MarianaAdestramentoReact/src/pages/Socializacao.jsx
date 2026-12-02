@@ -37,9 +37,8 @@ const Socializacao = () => {
         </Button>
       </PageHero>
 
-      {/* =======Sinais======= */}
-      {/* sem padding em cima: a abertura já termina com espaço (pb-16) */}
-      <section className="px-6 pb-16">
+      {/* =======Sinais======= */}    
+      <section className="px-6 pb-16 pt-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader
             title="Seu cão precisa de ajuda?"

@@ -12,7 +12,7 @@ const PageHero = ({
   children, // os botões: tudo que vier entre <PageHero e </PageHero/>
 }) => {
   return (
-    <section className="px-6 pt-12 pb-16 lg:pt-20">
+    <section className="px-6 pt-12 pb-16 lg:pt-20 border-y border-white/20">
       {/* no celular, texto em cima e foto embaixo; a partir de md, lado a lado */}
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center gap-10 lg:gap-16">
         {/* coluna do texto: flex-1 ocupa todo o espaço que a foto não usar */}

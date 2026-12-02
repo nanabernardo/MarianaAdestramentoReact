@@ -31,8 +31,7 @@ const Consulta = () => {
       </PageHero>
 
       {/* =======O que é a consulta======= */}
-      {/* sem padding em cima: a abertura já termina com espaço (pb-16) */}
-      <section className="px-6 pb-16">
+      <section className="px-6 pb-16 pt-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader
             title="O que é a consulta"

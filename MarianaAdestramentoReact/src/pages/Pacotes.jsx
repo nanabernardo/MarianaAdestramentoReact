@@ -38,7 +38,7 @@ const Pacotes = () => {
           lg:scroll-mt-40: no computador a barra fica fixa no topo e cobriria
           o título; a rolagem para 10rem (160px) antes. No celular a barra
           rola junto, então não precisa. */}
-      <section id="planos" className="px-6 pb-16 lg:scroll-mt-40">
+      <section id="planos" className="px-6 pb-16 lg:scroll-mt-40 pt-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader
             title="Escolha a frequência"
