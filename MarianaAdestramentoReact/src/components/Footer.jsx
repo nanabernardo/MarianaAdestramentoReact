@@ -64,7 +64,7 @@ const Footer = () => {
 
       {/* faixa final, separada por uma linha bem fraquinha */}
       <div className="border-t border-white/10">
-        <p className="max-w-6xl mx-auto px-6 py-4 text-sm text-white/70 text-center">
+        <p className="max-w-6xl mx-auto px-6 pt-4 pb-24 md:pb-4 text-sm text-white/70 text-center">
           {/* As chaves {} fazem o JSX mostrar o VALOR da variável */}
           &copy; {anoAtual} Mariana Bernardo Adestramento. Todos os direitos
           reservados.

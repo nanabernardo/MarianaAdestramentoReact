@@ -17,3 +17,6 @@ export const links = {
 // cabem num endereço (espaço vira %20, "ã" vira %C3%A3...).
 export const linkWhatsapp = (mensagem) =>
   `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(mensagem)}`;
+
+export const mensagemPadrao =
+  "Olá, Mariana! Vim pelo site e gostaria de mais informações.";

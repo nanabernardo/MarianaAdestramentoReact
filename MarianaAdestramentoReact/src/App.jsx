@@ -9,6 +9,7 @@ import Contato from "./pages/Contato";
 import Pacotes from "./pages/Pacotes";
 import ScrollToTop from "./components/ScrollToTop";
 import NotFound from "./pages/NotFound";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 function App() {
   return (
@@ -28,6 +29,8 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      {/* Fica fora do <main>: é igual em todas as páginas, como o Navbar e o Footer */}
+      <WhatsAppButton />
     </div>
   );
 }
