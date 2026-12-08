@@ -1,14 +1,25 @@
 import { FaWhatsapp } from "react-icons/fa";
-import { linkWhatsapp, mensagemPadrao } from "../data/contato";
+import { useLocation } from "react-router-dom";
+import {
+  linkWhatsapp,
+  mensagemPadrao,
+  mensagemPorPagina,
+} from "../data/contato";
 
-// Botãoo redondo preso no canto da tela, igual em todas as páginas.
+// Botão redondo preso no canto da tela, igual em todas as páginas.
 // É um <a> (e não um <button>) porque abrir o WhatsApp é ir para OUTRO site.
-
 const WhatsAppButton = () => {
+  // NOVO: o endereço atual. Usar o useLocation faz o botão redesenhar
+  // a cada troca de página (sem ele, ficaria com a mensagem da 1ª página).
+  const { pathname } = useLocation();
+
+  // NOVO: procura a frase da página pela chave; se não achar (undefined),
+  // o ?? usa a mensagem padrão. Valor calculado, sem estado.
+  const mensagem = mensagemPorPagina[pathname] ?? mensagemPadrao;
+
   return (
     <a
-      // a função monta o endereço com a mensagem já codificada (etapa 13-4)
-      href={linkWhatsapp(mensagemPadrao)}
+      href={linkWhatsapp(mensagem)} // NOVO: mensagem no lugar de mensagemPadrao
       target="_blank"
       rel="noopener noreferrer"
       // não há texto visível: o aria-label é o nome que o leitor de tela anuncia
@@ -20,7 +31,7 @@ const WhatsAppButton = () => {
       // Quando a margem é menor que isso, o max() garante 1.5rem da borda.
       className="fixed bottom-4 right-4 md:bottom-6 md:right-[max(1.5rem,calc((100vw_-_82rem)/2))] z-30 flex size-14 items-center justify-center rounded-full bg-highlight text-ink shadow-card hover:bg-hoverbtn focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-highlight"
     >
-      {/*  o ícone é só enfeito: quem nomeia o link é o aria-label */}
+      {/*  o ícone é só enfeite: quem nomeia o link é o aria-label */}
       <FaWhatsapp aria-hidden="true" className="size-7" />
     </a>
   );
