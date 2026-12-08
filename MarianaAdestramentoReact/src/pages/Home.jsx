@@ -4,11 +4,13 @@ import PageHero from "../components/PageHero";
 import Button from "../components/Button";
 import SectionHeader from "../components/SectionHeader";
 import FAQ from "../components/FAQ";
+import DifferentialsBar from "../components/DifferentialsBar";
 import { links } from "../data/contato";
 import { perguntasFrequentes } from "../data/faq";
 import { historia } from "../data/historia";
+import { diferenciais } from "../data/diferenciais";
 
-const Home = () => {  
+const Home = () => {
   return (
     <>
       {/* abertura: o mesmo PageHero das outras páginas */}
@@ -26,6 +28,9 @@ const Home = () => {
           Chamar no WhatsApp
         </Button>
       </PageHero>
+
+      {/* =====Diferenciais===== */}
+      <DifferentialsBar items={diferenciais} />
 
       {/* =======Minha história (provisório: vira o "Sobre mim" na 18d)====== */}
       <section className="px-6 py-16">

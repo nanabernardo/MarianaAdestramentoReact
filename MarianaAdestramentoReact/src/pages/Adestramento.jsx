@@ -12,6 +12,7 @@ import { passosAdestramento } from "../data/passos";
 import { diferenciais } from "../data/diferenciais";
 import PageHero from "../components/PageHero";
 import StepsList from "../components/StepsList";
+import DifferentialsBar from "../components/DifferentialsBar";
 
 const Adestramento = () => {
   return (
@@ -35,21 +36,7 @@ const Adestramento = () => {
       </PageHero>
 
       {/* =======Diferenciais======== */}
-      <section className="bg-primary-dark px-6 py-8">
-        <ul className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          {diferenciais.map(({ texto, icone: Icone }) => (
-            <li key={texto} className="flex items-center gap-4 text-white">
-              {/* shrink-0: o ícone não amassa quando o texto quebra em duas linhas */}
-              <Icone
-                size={32}
-                aria-hidden="true"
-                className="shrink-0 text-highlight"
-              />
-              <span className="text-lg font-semibold">{texto}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <DifferentialsBar items={diferenciais} />
 
       {/* =======Serviços, em 2 grupos======= */}
       <section className="px-6 py-16">
