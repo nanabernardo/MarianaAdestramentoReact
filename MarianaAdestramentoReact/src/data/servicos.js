@@ -7,6 +7,8 @@ import {
   Smile,
   Clock,
   Route,
+  Users,
+  CalendarDays,
 } from "lucide-react";
 
 // Serviços de adestramento, separados em grupos.
@@ -76,5 +78,34 @@ export const gruposAdestramento = [
           "Ensinamos seu pet a se manter calmo e focado em você, garantindo passeios tranquilos, prazerosos e divertidos.",
       },
     ],
+  },
+];
+
+// Resumo dos serviços para a Home: um card por página, com o caminho do link.
+// O caminho precisa ser igual ao de src/data/paginas.js.
+export const servicosHome = [
+  {
+    titulo: "Adestramento",
+    icone: Star,
+    descricao: "Comandos básicos, bons hábitos e problemas de comportamento.",
+    caminho: "/adestramento",
+  },
+  {
+    titulo: "Socialização",
+    icone: Users,
+    descricao: "Mais confiança com pessoas, sons, ambientes e outros animais.",
+    caminho: "/socializacao",
+  },
+  {
+    titulo: "Consulta",
+    icone: House,
+    descricao: "Duas visitas para entender o seu cão e orientar a rotina.",
+    caminho: "/consulta",
+  },
+  {
+    titulo: "Pacotes de aulas",
+    icone: CalendarDays,
+    descricao: "4, 8 ou 12 aulas por mês, no ritmo de vocês.",
+    caminho: "/pacotes",
   },
 ];

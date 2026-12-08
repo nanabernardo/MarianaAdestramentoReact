@@ -5,10 +5,12 @@ import Button from "../components/Button";
 import SectionHeader from "../components/SectionHeader";
 import FAQ from "../components/FAQ";
 import DifferentialsBar from "../components/DifferentialsBar";
+import ServiceCard from "../components/ServiceCard";
 import { links } from "../data/contato";
 import { perguntasFrequentes } from "../data/faq";
 import { historia } from "../data/historia";
 import { diferenciais } from "../data/diferenciais";
+import { servicosHome } from "../data/servicos";
 
 const Home = () => {
   return (
@@ -31,6 +33,32 @@ const Home = () => {
 
       {/* =====Diferenciais===== */}
       <DifferentialsBar items={diferenciais} />
+
+      {/* =====Como posso ajudar===== */}
+      <section className="px-6 py-16">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeader
+            title="Como posso ajudar?"
+            subtitle="Escolha o que combina com seu cão."
+            className="mb-10"
+          />
+          {/* ul/li: são 4 itens de uma lista; 1, 2 e 4 colunas */}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {servicosHome.map((servico) => (
+              <li key={servico.caminho}>
+                {/* h-full: todos os cards da linha ficam da mesma altura */}
+                <ServiceCard
+                  title={servico.titulo}
+                  description={servico.descricao}
+                  icon={servico.icone}
+                  to={servico.caminho}
+                  className="h-full"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* =======Minha história (provisório: vira o "Sobre mim" na 18d)====== */}
       <section className="px-6 py-16">
