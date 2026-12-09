@@ -14,7 +14,7 @@
   --color-secondary: #704b8d; /* botões e alguns elementos */
   --color-highlight: #ee9d37; /* texto e alguns botões */
   --color-hoverbtn: #eec491; /* hover de botões */
-   --color-lilac: #d9c6e8; /* fundo lilás suave*/
+  --color-lilac: #d9c6e8; /* fundo lilás suave*/
 
   /* ===== Cores de apoio ===== */
   /* Roxo bem escuro para TEXTO sobre o laranja e sobre fundos claros.
@@ -42,4 +42,14 @@
   /* Sombra suave e "puxada" para baixo, que faz os cards parecerem
      flutuar sobre o fundo. Uso: classe shadow-card. */
   --shadow-card: 0 12px 30px -12px rgb(0 0 0 / 0.45);
+
 }
+
+/* O Tailwind 4 deixa os <button> com cursor: default; aqui voltamos à mãozinha.
+   :not(:disabled): um botão desativado continua sem ela. */
+  @layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+      cursor: pointer;
+    }
+  }
