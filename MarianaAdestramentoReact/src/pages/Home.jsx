@@ -1,4 +1,6 @@
+import { useState } from "react";
 import BelaDora from "../assets/Bela_Dora_2011.webp";
+import EuDoraBela from "../assets/eu_Dora_Bela.webp";
 import { FaWhatsapp } from "react-icons/fa";
 import PageHero from "../components/PageHero";
 import Button from "../components/Button";
@@ -8,11 +10,14 @@ import DifferentialsBar from "../components/DifferentialsBar";
 import ServiceCard from "../components/ServiceCard";
 import { links } from "../data/contato";
 import { perguntasFrequentes } from "../data/faq";
-import { historia } from "../data/historia";
+import { historia, resumoHistoria } from "../data/historia";
 import { diferenciais } from "../data/diferenciais";
 import { servicosHome } from "../data/servicos";
 
 const Home = () => {
+  // a história completa começa fechada; o botão alterna entre aberta e fechada
+  const [historiaAberta, setHistoriaAberta] = useState(false);
+
   return (
     <>
       {/* abertura: o mesmo PageHero das outras páginas */}
@@ -60,16 +65,46 @@ const Home = () => {
         </div>
       </section>
 
-      {/* =======Minha história (provisório: vira o "Sobre mim" na 18d)====== */}
+      {/* =======Sobre mim====== */}
       <section className="px-6 py-16">
-        <div className="max-w-3xl mx-auto flex flex-col gap-4 text-lg text-white">
-          <SectionHeader title="Minha história" className="mb-6" />
-          {/* um <p> para cada parágrado da lista */}
-          {historia.map((paragrafo) => (
-            <p key={paragrafo} className="leading-relaxed">
-              {paragrafo}
-            </p>
-          ))}
+        <div className="max-w-5xl mx-auto">
+          {/* no celular, uma coluna (foto em cima); do md para cima, foto à esquerda e texto à direita */}
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <img
+              src={EuDoraBela}
+              alt="Mariana sorrindo, abraçada com a Bela e a Dora, suas duas cachorras de pelo preto"
+              //a foto é deitada (1600x899): o 4/3 corta pouco
+              className="w-full aspect-4/3 object-cover rounded-3xl shadow-card"
+            />
+            <div className="flex flex-col items-center md:items-start gap-6 text-lg text-white">
+              {/* md:text-left vence o text-center do SectionHeader a partir do md0 */}
+              <SectionHeader
+                title="Prazer, sou a Mariana"
+                className="md:text-left"
+              />
+              <p className="leading-relaxed text-center md:text-left">
+                {resumoHistoria}
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => setHistoriaAberta(!historiaAberta)}
+                aria-expanded={historiaAberta}
+              >
+                {historiaAberta ? "Fechar" : "Ler minha história"}
+              </Button>
+            </div>
+          </div>
+
+          {/* Só desenha história completa quando historiaAberta é true */}
+          {historiaAberta && (
+            <div className="max-w-3xl mx-auto mt-12 flex flex-col gap-4 text-lg text-white">
+              {historia.map((paragrafo) => (
+                <p key={paragrafo} className="leading-relaxed">
+                  {paragrafo}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
