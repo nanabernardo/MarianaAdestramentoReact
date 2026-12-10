@@ -9,6 +9,7 @@ import SectionHeader from "../components/SectionHeader";
 import FAQ from "../components/FAQ";
 import DifferentialsBar from "../components/DifferentialsBar";
 import ServiceCard from "../components/ServiceCard";
+import CTASection from "../components/CTASection";
 import { links } from "../data/contato";
 import { perguntasFrequentes } from "../data/faq";
 import { historia, resumoHistoria } from "../data/historia";
@@ -149,6 +150,8 @@ const Home = () => {
         <div className="max-w-6xl mx-auto">
           <SectionHeader title="Perguntas frequentes" className="mb-10" />
           <FAQ items={perguntasFrequentes} />
+          {/* chamada final: os textos padrão do CTASection servem aqui */}
+          <CTASection />
         </div>
       </section>
     </>
