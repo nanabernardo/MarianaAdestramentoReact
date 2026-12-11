@@ -100,7 +100,7 @@ const Contato = () => {
               className="w-48 h-48 rounded-full object-cover"
             />
             <h2 className="font-display text-2xl font-semibold text-highlight">
-              "Prefere o WhatsApp?
+              Prefere o WhatsApp?
             </h2>
             <Button href={links.whatsapp}>
               <FaWhatsapp aria-hidden="true" />
@@ -158,7 +158,7 @@ const Contato = () => {
             <div className="flex flex-col gap-1">
               <label htmlFor="mensagem" className="font-semibold">
                 Mensagem
-              </label>{" "}
+              </label>
               <textarea
                 id="mensagem"
                 name="mensagem"
