@@ -16,8 +16,11 @@ import { historia, resumoHistoria } from "../data/historia";
 import { diferenciais } from "../data/diferenciais";
 import { servicosHome } from "../data/servicos";
 import { depoimentos } from "../data/depoimentos";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Home = () => {
+usePageTitle();
+
   // a história completa começa fechada; o botão alterna entre aberta e fechada
   const [historiaAberta, setHistoriaAberta] = useState(false);
 

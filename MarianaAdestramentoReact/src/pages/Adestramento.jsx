@@ -13,8 +13,11 @@ import { diferenciais } from "../data/diferenciais";
 import PageHero from "../components/PageHero";
 import StepsList from "../components/StepsList";
 import DifferentialsBar from "../components/DifferentialsBar";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Adestramento = () => {
+  usePageTitle("Adestramento");
+  
   return (
     <>
       {/* abertura: o desenho está no PageHero; aqui ficam só o conteúdo e os botões */}

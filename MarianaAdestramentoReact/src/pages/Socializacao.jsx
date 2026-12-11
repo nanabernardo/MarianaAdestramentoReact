@@ -14,8 +14,11 @@ import {
   mudancasSocializacao,
 } from "../data/socializacao";
 import { links } from "../data/contato";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Socializacao = () => {
+  usePageTitle("Socialização");
+  
   return (
     // fragmento: a página passa a ter várias sections, uma ao lado da outra
     <>
@@ -37,7 +40,7 @@ const Socializacao = () => {
         </Button>
       </PageHero>
 
-      {/* =======Sinais======= */}    
+      {/* =======Sinais======= */}
       <section className="px-6 pb-16 pt-6">
         <div className="max-w-6xl mx-auto">
           <SectionHeader

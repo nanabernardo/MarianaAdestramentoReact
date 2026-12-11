@@ -6,6 +6,7 @@ import emailjs from "@emailjs/browser";
 import { useState } from "react";
 import SocialMediaIcons from "../components/SocialMediaIcons";
 import CaoEmail from "../assets/caoEmail.webp";
+import usePageTitle from "../hooks/usePageTitle";
 
 // Devolve um objeto só com os campos que têm erro: { nome: "...", email: "..."}
 // Objeto vazio = tudo certo.
@@ -26,6 +27,8 @@ const validate = (dados) => {
 };
 
 const Contato = () => {
+  usePageTitle("Contato");
+  
   const [formData, setFormData] = useState({
     nome: "",
     email: "",
@@ -132,7 +135,9 @@ const Contato = () => {
                 className={classeCampo("nome")}
               />
               {errors.nome && (
-                <p id="nome-erro" className="text-danger font-semibold">{errors.nome}</p>
+                <p id="nome-erro" className="text-danger font-semibold">
+                  {errors.nome}
+                </p>
               )}
             </div>
 
@@ -151,7 +156,9 @@ const Contato = () => {
                 className={classeCampo("email")}
               />
               {errors.email && (
-                <p id="email-erro" className="text-danger font-semibold">{errors.email}</p>
+                <p id="email-erro" className="text-danger font-semibold">
+                  {errors.email}
+                </p>
               )}
             </div>
 
@@ -170,7 +177,9 @@ const Contato = () => {
                 className={classeCampo("mensagem")}
               />
               {errors.mensagem && (
-                <p id="mensagem-erro" className="text-danger font-semibold">{errors.mensagem}</p>
+                <p id="mensagem-erro" className="text-danger font-semibold">
+                  {errors.mensagem}
+                </p>
               )}
             </div>
 

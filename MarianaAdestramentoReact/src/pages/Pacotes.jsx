@@ -10,8 +10,10 @@ import { links, linkWhatsapp } from "../data/contato";
 import { pacotes, passosPacotes } from "../data/pacotes";
 import { FaWhatsapp } from "react-icons/fa";
 import { MapPin } from "lucide-react";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Pacotes = () => {
+  usePageTitle("Pacotes de Aulas");
   return (
     <>
       {/* abertura: a foto é deitada, então aspect-4/3 no lugar do padrão

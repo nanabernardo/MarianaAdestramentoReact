@@ -10,8 +10,10 @@ import StepsList from "../components/StepsList";
 import PhotoGallery from "../components/PhotoGallery";
 import { fotosConsulta } from "../data/fotos";
 import { destaquesConsulta, passosConsulta } from "../data/consulta";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Consulta = () => {
+  usePageTitle("Consulta");
   return (
     <>
       {/* abertura: sem imageClassName e sem imageAspect, valem os padrões
@@ -75,7 +77,7 @@ const Consulta = () => {
 
           {/* celular: 1 coluna estreita (max-w-xs), como na Socialização.
               a partir de sm: 3 colunas, e o limite sai (sm:max-w-none) */}
-          <PhotoGallery photos={fotosConsulta}/>
+          <PhotoGallery photos={fotosConsulta} />
 
           {/* chamada final: os textos padrão do CTASection servem aqui */}
           <CTASection />
