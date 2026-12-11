@@ -43,13 +43,15 @@
      flutuar sobre o fundo. Uso: classe shadow-card. */
   --shadow-card: 0 12px 30px -12px rgb(0 0 0 / 0.45);
 
+  /* Token de cor para erro */
+  --color-danger: #8f1d1d;
 }
 
 /* O Tailwind 4 deixa os <button> com cursor: default; aqui voltamos à mãozinha.
    :not(:disabled): um botão desativado continua sem ela. */
-  @layer base {
-    button:not(:disabled),
-    [role="button"]:not(:disabled) {
-      cursor: pointer;
-    }
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
+}
