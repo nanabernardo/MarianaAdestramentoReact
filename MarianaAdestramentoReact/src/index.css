@@ -54,4 +54,11 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* anel de duas cores: o miolo escuro aparece sobre fundos claros (cards lilás),
+   o laranja aparece sobre os fundos roxos */
+  :focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-ink);
+  }
 }

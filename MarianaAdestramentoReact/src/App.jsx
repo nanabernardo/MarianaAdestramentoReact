@@ -14,9 +14,18 @@ import WhatsAppButton from "./components/WhatsAppButton";
 function App() {
   return (
     <div className="min-h-screen bg-primary flex flex-col">
+      {/* Novo: primeiro elemento do site, aparece só quando recebe foco pelo Tab */}
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-highlight focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
+      >
+        Pular para o conteúdo
+      </a>
+
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1 bg-primary">
+      {/* NOVO: id e tabIndex (o resto das classes continua igual) */}
+      <main id="conteudo" tabIndex={-1} className="flex-1 bg-primary">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/adestramento" element={<Adestramento />} />
